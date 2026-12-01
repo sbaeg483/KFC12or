@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --kfc-red: #E4002B;
+    --kfc-darkred: #B80022;
+    --kfc-black: #111111;
+    --kfc-cream: #FFF9F5;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    color: #111111;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.kfc-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #E4002B,
+    #E4002B 12px,
+    #ffffff 12px,
+    #ffffff 24px
+  );
+}
+
+.hero-radial {
+  background: radial-gradient(circle at 75% 35%, #2d0408 0%, #170305 45%, #0d0a0b 80%, #080808 100%);
+}

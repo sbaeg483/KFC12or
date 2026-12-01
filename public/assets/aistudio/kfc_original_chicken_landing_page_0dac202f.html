@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFC 오리지널 치킨 - 겉바속촉의 정석</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kfc: {
+                            red: '#E4002B',
+                            darkred: '#B80022',
+                            black: '#111111',
+                            gray: '#F8F9FA',
+                            cream: '#FFF9F5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        
+        .kfc-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #E4002B,
+                #E4002B 12px,
+                #ffffff 12px,
+                #ffffff 24px
+            );
+        }
+
+        .hero-bg {
+            background: radial-gradient(circle at 70% 30%, #2c0407 0%, #111111 70%);
+        }
+
+        .badge-glow {
+            box-shadow: 0 0 15px rgba(228, 0, 43, 0.4);
+        }
+
+        /* Smooth tab transition */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-kfc-red selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-kfc-black text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2 border-b border-gray-800">
+        <span class="bg-kfc-red text-white px-2 py-0.5 rounded-full text-xs font-bold">HOT 혜택</span>
+        <span>매일 밤 9시~10시 & 매월 11일 치킨 1+1 혜택 진행 중!</span>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="bg-kfc-red text-white font-black text-2xl tracking-tighter px-3 py-1.5 rounded-lg transform group-hover:scale-105 transition-transform">
+                    KFC
+                </div>
+                <span class="font-bold text-xl tracking-tight hidden sm:inline-block">ORIGINAL</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-gray-700 text-base">
+                <a href="#about" class="hover:text-kfc-red transition-colors">오리지널 치킨</a>
+                <a href="#benefits" class="hover:text-kfc-red transition-colors flex items-center gap-1">
+                    특별 혜택 <span class="bg-kfc-red text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">1+1</span>
+                </a>
+                <a href="#menu" class="hover:text-kfc-red transition-colors">메뉴 구성</a>
+                <a href="#combo" class="hover:text-kfc-red transition-colors text-kfc-red">추천 꿀조합</a>
+            </nav>
+
+            <!-- Header CTA -->
+            <div class="flex items-center gap-3">
+                <a href="#order" onclick="openOrderModal()" class="bg-kfc-red hover:bg-kfc-darkred text-white px-5 py-2.5 rounded-full font-bold shadow-md hover:shadow-lg transition-all transform active:scale-95 text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid font-bold fa-utensils"></i>
+                    <span>지금 주문하기</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-700 hover:text-kfc-red focus:outline-none" aria-label="메뉴 열기">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="mobile-nav-link block py-2 text-gray-800 font-medium">오리지널 치킨 소개</a>
+            <a href="#benefits" class="mobile-nav-link block py-2 text-gray-800 font-medium">특별 혜택 (1+1)</a>
+            <a href="#menu" class="mobile-nav-link block py-2 text-gray-800 font-medium">메뉴 구성</a>
+            <a href="#combo" class="mobile-nav-link block py-2 text-kfc-red font-bold">추천 꿀조합</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="relative hero-bg text-white overflow-hidden py-16 lg:py-24">
+            <!-- Background Decorative Patterns -->
+            <div class="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none">
+                <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0,0 L100,0 L100,100 Z" fill="#E4002B" />
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <!-- Highlight Badges -->
+                        <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start">
+                            <div class="bg-black/60 backdrop-blur-md border border-kfc-red/50 text-white text-xs sm:text-sm px-4 py-2 rounded-full font-semibold flex items-center gap-2 badge-glow">
+                                <span class="text-base">🌙</span>
+                                <span>매일 밤 9시~10시 <strong>치킨 1+1!</strong></span>
+                            </div>
+                            <div class="bg-kfc-red text-white text-xs sm:text-sm px-4 py-2 rounded-full font-semibold flex items-center gap-2 shadow-lg">
+                                <span class="text-base">🗓️</span>
+                                <span>매월 11일 하루 종일 <strong>올데이 1+1!</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Main Catchphrase -->
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                            11가지 비밀 레시피,<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-orange-300 to-yellow-200">
+                                겉바속촉의 정석
+                            </span>
+                        </h1>
+
+                        <p class="text-gray-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                            커널 샌더스의 11가지 비밀 조미료와 시그니처 압력 튀김 공법으로 완성되는 KFC만의 고소하고 촉촉한 프리미엄 오리지널 치킨!
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                            <a href="#benefits" class="bg-kfc-red hover:bg-kfc-darkred text-white text-center font-bold px-8 py-4 rounded-xl shadow-xl hover:shadow-red-900/50 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-lg">
+                                <span>1+1으로 주문하기</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                            <button onclick="findStore()" class="bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm border border-white/30 font-bold px-7 py-4 rounded-xl transition-all text-center flex items-center justify-center gap-2 text-lg">
+                                <i class="fa-solid fa-location-dot text-kfc-red"></i>
+                                <span>가까운 매장 찾기</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual -->
+                    <div class="lg:col-span-5 relative flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Glow Background -->
+                            <div class="absolute inset-0 bg-kfc-red/30 rounded-full filter blur-3xl transform scale-90"></div>
+                            
+                            <!-- Hero Image Graphic SVG Container -->
+                            <div class="relative bg-gradient-to-b from-gray-800/80 to-gray-900/90 border border-white/10 rounded-3xl p-6 shadow-2xl backdrop-blur-md">
+                                <div class="w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-br from-amber-950/40 via-red-950/30 to-black flex flex-col items-center justify-center relative overflow-hidden group">
+                                    
+                                    <!-- Dynamic SVG Artwork representing KFC Bucket & Chicken -->
+                                    <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-2xl transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Bucket -->
+                                        <path d="M40 80 L160 80 L145 180 L55 180 Z" fill="#E4002B" />
+                                        <path d="M40 80 L160 80 L157 100 L43 100 Z" fill="#FFFFFF" />
+                                        <path d="M60 100 L140 100 L137 120 L63 120 Z" fill="#E4002B" />
+                                        <path d="M65 120 L135 120 L132 140 L68 140 Z" fill="#FFFFFF" />
+                                        <text x="100" y="165" font-family="sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" text-anchor="middle">KFC</text>
+
+                                        <!-- Golden Crispy Chicken Pieces -->
+                                        <!-- Piece 1 -->
+                                        <ellipse cx="85" cy="65" rx="35" ry="25" fill="#D97706" transform="rotate(-15 85 65)" />
+                                        <ellipse cx="80" cy="62" rx="30" ry="20" fill="#F59E0B" transform="rotate(-15 80 62)" />
+                                        <!-- Piece 2 -->
+                                        <ellipse cx="120" cy="65" rx="32" ry="24" fill="#B45309" transform="rotate(15 120 65)" />
+                                        <ellipse cx="122" cy="62" rx="28" ry="20" fill="#F59E0B" transform="rotate(15 122 62)" />
+                                        <!-- Piece 3 (Center Front) -->
+                                        <ellipse cx="100" cy="72" rx="38" ry="26" fill="#D97706" />
+                                        <ellipse cx="98" cy="70" rx="32" ry="22" fill="#FBBF24" />
+                                        <!-- Steam Effects -->
+                                        <path d="M80 30 Q 85 20, 80 10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                                        <path d="M100 25 Q 105 15, 100 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                                        <path d="M120 30 Q 125 20, 120 10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                                    </svg>
+                                    
+                                    <div class="absolute bottom-3 bg-black/70 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-semibold text-amber-300 border border-amber-500/30">
+                                        🔥 갓 튀겨낸 11가지 비밀 조미료 치킨
+                                    </div>
+                                </div>
+
+                                <!-- Floating Badge -->
+                                <div class="mt-4 bg-kfc-red text-white p-3.5 rounded-xl flex items-center justify-between shadow-lg">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-2xl">🍗</span>
+                                        <div>
+                                            <p class="text-xs text-white/80 font-medium">오늘의 베스트 셀러</p>
+                                            <p class="font-bold text-sm sm:text-base">오리지널 치킨 버킷</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-white text-kfc-red font-black text-xs px-2.5 py-1 rounded-md">BEST</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Special 1+1 Benefits Section (특별 혜택 안내) -->
+        <section id="benefits" class="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-kfc-red font-bold text-sm tracking-wider uppercase bg-red-100 px-3 py-1 rounded-full">SPECIAL PROMOTION</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">
+                        KFC를 가장 스마트하게 즐기는 <span class="text-kfc-red">1+1 혜택</span>
+                    </h2>
+                    <p class="text-gray-600 mt-3 text-base sm:text-lg">
+                        놓치면 손해! 매일 밤과 매월 11일에 찾아오는 치킨 원플러스원 찬스를 누리세요.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    
+                    <!-- Card 1: 치킨나이트 -->
+                    <div class="bg-white rounded-3xl p-8 border-2 border-red-100 shadow-xl hover:shadow-2xl transition-all duration-300 relative group overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-14 h-14 bg-red-100 text-kfc-red rounded-2xl flex items-center justify-center text-2xl font-bold shadow-inner">
+                                🌙
+                            </div>
+                            <span class="bg-kfc-black text-white text-xs font-bold px-3 py-1.5 rounded-full">매일 적용</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-gray-900 group-hover:text-kfc-red transition-colors">
+                            매일 밤 9시 ~ 10시 <br><span class="text-kfc-red">[치킨나이트]</span>
+                        </h3>
+                        <p class="text-gray-600 mt-3 text-sm sm:text-base leading-relaxed">
+                            하루를 마무리하는 야식 타임! 밤 9시부터 10시까지 치킨 1조각 구매 시 <strong>1조각을 더(1+1)</strong> 증정합니다.
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm text-gray-500">
+                            <span class="flex items-center gap-1 font-medium text-gray-700"><i class="fa-regular fa-clock text-kfc-red"></i> 21:00 - 22:00</span>
+                            <span class="font-bold text-kfc-red group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">혜택 받기 <i class="fa-solid fa-chevron-right text-xs"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: 올데이 올치킨나이트 -->
+                    <div class="bg-gradient-to-br from-kfc-red to-kfc-darkred text-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 relative group overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-14 h-14 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-2xl font-bold">
+                                🗓️
+                            </div>
+                            <span class="bg-amber-400 text-black text-xs font-black px-3 py-1.5 rounded-full uppercase">Super Day</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-white">
+                            매월 11일 단 하루 <br><span class="text-amber-300">[올데이 올치킨나이트]</span>
+                        </h3>
+                        <p class="text-white/90 mt-3 text-sm sm:text-base leading-relaxed">
+                            11일 단 하루! 밤까지 기다릴 필요 없이 <strong>하루 종일 하루 내내 치킨 1+1</strong>의 특별 혜택을 누리세요.
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-white/20 flex items-center justify-between text-xs sm:text-sm text-white/80">
+                            <span class="flex items-center gap-1 font-medium text-white"><i class="fa-regular fa-calendar-check text-amber-300"></i> 매월 11일 (All Day)</span>
+                            <span class="font-bold text-amber-300 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">일정 확인 <i class="fa-solid fa-chevron-right text-xs"></i></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Brand Story Section (브랜드 스토리) -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-kfc-cream border border-orange-100 rounded-3xl p-8 lg:p-14 shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        
+                        <div class="lg:col-span-6 space-y-5">
+                            <span class="text-kfc-red font-bold text-sm tracking-widest uppercase">SECRET RECIPE STORY</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                                전 세계가 사랑한 깊은 맛,<br>
+                                <span class="text-kfc-red">11가지 비밀 조미료의 기적</span>
+                            </h2>
+                            <p class="text-gray-700 leading-relaxed text-base sm:text-lg">
+                                KFC 오리지널 치킨은 커널 샌더스가 완성한 <strong>11가지 비밀 양념</strong>을 그대로 사용합니다. 
+                                고온 고압의 특수 압력 튀김기에서 정성껏 조리하여, 튀김옷은 짭조름하고 부드러우며 치킨 속살은 육즙을 가득 머금어 차원이 다른 촉촉함을 선사합니다.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-4 pt-2">
+                                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                                    <div class="text-kfc-red font-black text-2xl">11 Herbs</div>
+                                    <div class="text-gray-600 text-xs sm:text-sm mt-1">시그니처 비밀 양념</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                                    <div class="text-kfc-red font-black text-2xl">Pressure Fry</div>
+                                    <div class="text-gray-600 text-xs sm:text-sm mt-1">압력 튀김 고온 조리</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Brand Visual Card -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 relative">
+                                <div class="aspect-video bg-gradient-to-tr from-amber-900 to-amber-700 rounded-xl flex items-center justify-center text-white relative overflow-hidden">
+                                    <!-- Decorative SVG Illustration for Recipe -->
+                                    <svg class="w-40 h-40 opacity-90" viewBox="0 0 100 100" fill="none">
+                                        <circle cx="50" cy="50" r="40" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 4" />
+                                        <text x="50" y="45" font-family="sans-serif" font-weight="bold" font-size="10" fill="#FFFFFF" text-anchor="middle">SECRET</text>
+                                        <text x="50" y="58" font-family="sans-serif" font-weight="black" font-size="14" fill="#FBBF24" text-anchor="middle">11 RECIPE</text>
+                                    </svg>
+                                    <div class="absolute bottom-3 left-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2 rounded-lg text-xs text-gray-200 text-center">
+                                        부드러움과 풍미가 살아있는 시그니처 오리지널
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center justify-between text-sm font-bold text-gray-800 px-2">
+                                    <span>✨ 겉은 바삭 짭조름 & 속은 부드럽고 촉촉</span>
+                                    <span class="text-kfc-red font-black">KFC Signature</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Menu Section (메뉴 구성) -->
+        <section id="menu" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-kfc-red font-bold text-sm tracking-wider uppercase">OUR MENU</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">
+                        취향대로 즐기는 <span class="text-kfc-red">오리지널 라인업</span>
+                    </h2>
+                    <p class="text-gray-600 mt-2">부위별 치킨부터 순살 통다리까지, 딱 맞는 수량을 선택하세요.</p>
+                </div>
+
+                <!-- Menu Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Menu Item 1: 1 Piece -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between group">
+                        <div>
+                            <div class="h-44 bg-amber-50 rounded-xl flex items-center justify-center mb-4 relative overflow-hidden group-hover:bg-amber-100/70 transition-colors">
+                                <span class="text-6xl transform group-hover:scale-110 transition-transform">🍗</span>
+                                <span class="absolute top-3 left-3 bg-gray-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">기본</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900">오리지널 치킨 (1조각)</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm mt-1">부드럽고 촉촉한 11가지 비밀 양념의 뼈 있는 치킨 대표 메뉴</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-lg font-black text-gray-900">3,300원</span>
+                            <button onclick="addToCart('오리지널 치킨 1조각')" class="bg-gray-100 hover:bg-kfc-red hover:text-white text-gray-800 p-2.5 rounded-lg transition-colors" title="담기">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Menu Item 2: 3 Piece Bucket (Updated from 4 to 3) -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border-2 border-kfc-red/30 flex flex-col justify-between group relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-kfc-red text-white text-[11px] font-black px-3 py-0.5 rounded-full shadow-sm">
+                            POPULAR
+                        </div>
+                        <div>
+                            <div class="h-44 bg-red-50 rounded-xl flex items-center justify-center mb-4 relative overflow-hidden group-hover:bg-red-100/70 transition-colors">
+                                <div class="flex gap-1 text-5xl transform group-hover:scale-105 transition-transform">
+                                    <span>🍗</span>
+                                    <span class="-ml-4 mt-2">🍗</span>
+                                    <span class="-ml-4">🍗</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900">오리지널 치킨 (3조각 버킷)</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm mt-1">혼자서 알차게 즐기거나 둘이서 가볍게 나눠먹기 딱 좋은 3조각 알찬 버킷</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-lg font-black text-gray-900">9,600원</span>
+                            <button onclick="addToCart('오리지널 치킨 3조각 버킷')" class="bg-kfc-red text-white p-2.5 rounded-lg hover:bg-kfc-darkred transition-colors" title="담기">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Menu Item 3: 8 Piece Bucket -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between group">
+                        <div>
+                            <div class="h-44 bg-amber-50 rounded-xl flex items-center justify-center mb-4 relative overflow-hidden group-hover:bg-amber-100/70 transition-colors">
+                                <span class="text-6xl transform group-hover:scale-110 transition-transform">🪣</span>
+                                <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">패밀리</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900">오리지널 치킨 (8조각 버킷)</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm mt-1">온 가족이나 친구들과 푸짐하게 즐기는 오리지널 치킨 대용량 버킷</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-lg font-black text-gray-900">24,500원</span>
+                            <button onclick="addToCart('오리지널 치킨 8조각 버킷')" class="bg-gray-100 hover:bg-kfc-red hover:text-white text-gray-800 p-2.5 rounded-lg transition-colors" title="담기">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Menu Item 4: Original Thigh (통다리 - Renamed from Black Label) -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between group">
+                        <div>
+                            <div class="h-44 bg-orange-50 rounded-xl flex items-center justify-center mb-4 relative overflow-hidden group-hover:bg-orange-100/70 transition-colors">
+                                <span class="text-6xl transform group-hover:scale-110 transition-transform">🍗</span>
+                                <span class="absolute top-3 left-3 bg-kfc-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">순살 프리미엄</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900">오리지널 통다리</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm mt-1">뼈 없이 편하고 부드럽게 즐기는 100% 통다리살 프리미엄 순살 치킨</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-lg font-black text-gray-900">3,500원</span>
+                            <button onclick="addToCart('오리지널 통다리')" class="bg-gray-100 hover:bg-kfc-red hover:text-white text-gray-800 p-2.5 rounded-lg transition-colors" title="담기">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Recommended Combo Section (추천 꿀조합) -->
+        <section id="combo" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-gray-900 via-gray-800 to-kfc-black text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                    <!-- Subtle background logo -->
+                    <div class="absolute -right-10 -bottom-10 text-white/5 font-black text-9xl pointer-events-none select-none">
+                        KFC
+                    </div>
+
+                    <div class="relative z-10 max-w-3xl">
+                        <span class="inline-block bg-kfc-red text-white text-xs font-black tracking-widest px-3 py-1 rounded-md mb-4 uppercase">
+                            RECOMMENDED COMBINATION
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                            오리지널 통다리 꿀조합 SET
+                        </h2>
+                        <p class="text-gray-300 text-base sm:text-lg mt-4 leading-relaxed font-light">
+                            "겉바속촉 통다리에 매콤한 살사 소스 한 딥, 부드러운 매쉬포테이토 한 입으로 완성되는 환상의 밸런스!"
+                        </p>
+
+                        <!-- Combo Items Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+                            
+                            <!-- Combo Element 1 -->
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 flex flex-col items-center text-center">
+                                <div class="text-4xl mb-2">🍗</div>
+                                <div class="font-bold text-sm text-white">오리지널 통다리</div>
+                                <div class="text-xs text-gray-400 mt-1">부드러운 통다리 순살</div>
+                            </div>
+
+                            <!-- Combo Element 2 -->
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 flex flex-col items-center text-center">
+                                <div class="text-4xl mb-2">🌶️</div>
+                                <div class="font-bold text-sm text-white">살사 소스</div>
+                                <div class="text-xs text-gray-400 mt-1">매콤달콤 깔끔한 매력</div>
+                            </div>
+
+                            <!-- Combo Element 3 -->
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 flex flex-col items-center text-center">
+                                <div class="text-4xl mb-2">🥔</div>
+                                <div class="font-bold text-sm text-white">매쉬포테이토</div>
+                                <div class="text-xs text-gray-400 mt-1">부드럽고 고소한 풍미</div>
+                            </div>
+
+                        </div>
+
+                        <!-- CTA Order Button -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4">
+                            <button onclick="orderCombo()" class="w-full sm:w-auto bg-kfc-red hover:bg-kfc-darkred text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-center text-base sm:text-lg flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-fire text-amber-300"></i>
+                                <span>꿀조합 세트 한번에 주문하기</span>
+                            </button>
+                            <span class="text-amber-300 font-bold text-sm">특별 할인가 적용 가능!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="bg-kfc-black text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-gray-800">
+                <!-- Brand Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-kfc-red text-white font-black text-xl px-2.5 py-1 rounded">KFC</div>
+                        <span class="text-white font-bold text-lg">KOREA</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
+                        11가지 비밀 레시피와 특수 압력 튀김 방식으로 언제나 촉촉하고 부드러운 오리지널 치킨을 제공합니다.
+                    </p>
+                </div>
+
+                <!-- Customer Center -->
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">고객센터</h4>
+                    <p class="text-xl font-black text-white">1599-8484</p>
+                    <p class="text-xs text-gray-400 mt-1">운영시간: 10:00 ~ 22:00 (연중무휴)</p>
+                </div>
+
+                <!-- Social Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">공식 SNS 채널</h4>
+                    <div class="flex gap-3">
+                        <a href="https://www.instagram.com/kfc_korea/" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-800 hover:bg-kfc-red text-white rounded-full flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@KFCKOREA" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-800 hover:bg-kfc-red text-white rounded-full flex items-center justify-center transition-colors" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="https://www.facebook.com/KFC.KR" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-800 hover:bg-kfc-red text-white rounded-full flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="hover:text-white">이용약관</a>
+                    <a href="#" class="hover:text-white font-bold text-gray-300">개인정보처리방침</a>
+                    <a href="#" class="hover:text-white">위치기반서비스 이용약관</a>
+                </div>
+                <p>© 2026 KFC Korea Co., Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast / Modal Box (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-gray-700 flex items-center gap-3 transform translate-y-32 opacity-0 transition-all duration-300 z-50 max-w-md">
+        <div class="w-8 h-8 bg-kfc-red rounded-full flex items-center justify-center text-white font-bold shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p id="toastMessage" class="font-bold text-sm text-white">메뉴가 장바구니에 담겼습니다.</p>
+            <p class="text-xs text-gray-400">주문하기 페이지에서 확인해 주세요.</p>
+        </div>
+    </div>
+
+    <!-- Store Finder Modal Simulation -->
+    <div id="storeModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-100 relative">
+            <button onclick="closeStoreModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-red-100 text-kfc-red rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">가까운 KFC 매장 찾기</h3>
+                <p class="text-xs text-gray-500 mt-1">현재 위치 주변 매장을 확인하세요.</p>
+            </div>
+            <div class="space-y-3">
+                <input type="text" placeholder="지역명 또는 매장명 입력 (예: 강남, 오산)" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-kfc-red text-sm">
+                <button onclick="showToast('주변 매장 검색 결과가 조회되었습니다.')" class="w-full bg-kfc-red text-white font-bold py-3 rounded-xl hover:bg-kfc-darkred transition-colors text-sm">
+                    검색하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Notification System
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3000);
+        }
+
+        // Cart Action Simulation
+        function addToCart(itemName) {
+            showToast(`'${itemName}'이(가) 장바구니에 담겼습니다!`);
+        }
+
+        // Combo Order Action
+        function orderCombo() {
+            showToast("오리지널 통다리 꿀조합 SET가 장바구니에 추가되었습니다!");
+        }
+
+        // Modal Controls
+        function findStore() {
+            document.getElementById('storeModal').classList.remove('hidden');
+            document.getElementById('storeModal').classList.add('flex');
+        }
+
+        function closeStoreModal() {
+            document.getElementById('storeModal').classList.add('hidden');
+            document.getElementById('storeModal').classList.remove('flex');
+        }
+
+        function openOrderModal() {
+            showToast("KFC 온라인 주문 페이지로 이동합니다.");
+        }
+    </script>
+</body>
+</html>
